@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoiceMood AI — Login</title>
+
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg"/>
+
+  <!-- Same fonts as rest of project -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- ════════════════════════════
+       NAVBAR
+       ════════════════════════════ -->
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-dot"></div>
+      VoiceMood AI
+    </a>
+  </nav>
+
+  <!-- ════════════════════════════
+       LOGIN CARD
+       ════════════════════════════ -->
+  <main class="auth-main">
+
+    <div class="auth-card">
+
+      <!-- Top icon -->
+      <div class="auth-icon">🎙️</div>
+
+      <!-- Heading -->
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-sub">
+        Login to analyze your voice and track your mood
+      </p>
+
+      <!-- Error box — hidden by default -->
+      <div class="auth-error" id="authError" style="display:none;">
+        <span>⚠️</span>
+        <span id="authErrorText">Something went wrong.</span>
+      </div>
+
+      <!-- Success box — hidden by default -->
+      <div class="auth-success" id="authSuccess" style="display:none;">
+        <span>✅</span>
+        <span id="authSuccessText">Login successful!</span>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form">
+
+        <!-- Email field -->
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input
+            type="email"
+            id="emailInput"
+            class="form-input"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Password field -->
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="passwordInput"
+              class="form-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <!-- Show/hide password toggle -->
+            <button class="eye-btn" onclick="togglePassword()" id="eyeBtn">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <button class="auth-btn" id="loginBtn" onclick="handleLogin()">
+          Login to VoiceMood AI
+        </button>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span>Don't have an account?</span>
+        </div>
+
+        <!-- Link to signup -->
+        <a href="signup.html" class="auth-link-btn">
+          Create account →
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="auth.js"></script>
+
+</body>
+</html>

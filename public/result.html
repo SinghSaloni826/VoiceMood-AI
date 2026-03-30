@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoiceMood AI — Your Result</title>
+
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg"/>
+
+  <!-- Same fonts as all other pages -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Result page styles -->
+  <link rel="stylesheet" href="result.css"/>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- ════════════════════════════════
+       NAVBAR
+       ════════════════════════════════ -->
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-dot"></div>
+      VoiceMood AI
+    </a>
+    <a href="analyze.html" class="nav-back">← Analyze again</a>
+  </nav>
+
+  <!-- ════════════════════════════════
+       MAIN RESULT CONTENT
+       ════════════════════════════════ -->
+  <main class="result-main">
+
+    <!-- Step badge -->
+    <div class="page-badge">
+      <span class="badge-dot"></span>
+      Step 2 of 2 — Your results are ready
+    </div>
+
+    <!-- Page heading -->
+    <h1 class="page-title">
+      Here's what your<br/>
+      <span class="grad">voice revealed.</span>
+    </h1>
+
+    <!-- ── PRIMARY EMOTION CARD ──
+         Big card showing main detected emotion -->
+    <div class="emotion-result-card" id="emotionCard">
+
+      <!-- Emotion emoji — changes based on result -->
+      <div class="emotion-big-emoji" id="emotionEmoji">😌</div>
+
+      <!-- Emotion label -->
+      <div class="emotion-result-label">Primary emotion detected</div>
+
+      <!-- Emotion name — filled by script.js -->
+      <div class="emotion-result-name" id="emotionName">Calm</div>
+
+      <!-- Confidence score bar -->
+      <div class="confidence-row">
+        <span class="confidence-label">Confidence</span>
+        <div class="confidence-bar-wrap">
+          <div class="confidence-bar" id="confidenceBar"
+               style="width: 0%;"></div>
+        </div>
+        <span class="confidence-pct" id="confidencePct">0%</span>
+      </div>
+
+    </div>
+
+    <!-- ── EMOTION BREAKDOWN ──
+         Shows all 5 emotions with their scores -->
+    <div class="breakdown-section">
+
+      <div class="breakdown-title">Full emotion breakdown</div>
+
+      <div class="breakdown-grid" id="breakdownGrid">
+        <!-- Filled dynamically by script.js -->
+        <!-- Example row structure:
+        <div class="breakdown-row">
+          <span class="br-emoji">😌</span>
+          <span class="br-name">Calm</span>
+          <div class="br-bar-wrap">
+            <div class="br-bar" style="width:72%;
+                 background:linear-gradient(90deg,#1B4332,#52B788);">
+            </div>
+          </div>
+          <span class="br-pct">72%</span>
+        </div>
+        -->
+      </div>
+
+    </div>
+
+    <!-- ── VOICE ANALYSIS DETAILS ──
+         Shows what was detected in their voice -->
+    <div class="analysis-section">
+
+      <div class="analysis-title">What we detected in your voice</div>
+
+      <div class="analysis-grid">
+
+        <div class="analysis-card" id="toneCard">
+          <span class="analysis-icon">🎵</span>
+          <div class="analysis-label">Voice tone</div>
+          <div class="analysis-value" id="toneValue">Steady</div>
+        </div>
+
+        <div class="analysis-card" id="paceCard">
+          <span class="analysis-icon">⚡</span>
+          <div class="analysis-label">Speech pace</div>
+          <div class="analysis-value" id="paceValue">Normal</div>
+        </div>
+
+        <div class="analysis-card" id="energyCard">
+          <span class="analysis-icon">🔋</span>
+          <div class="analysis-label">Energy level</div>
+          <div class="analysis-value" id="energyValue">Moderate</div>
+        </div>
+
+        <div class="analysis-card" id="sentimentCard">
+          <span class="analysis-icon">💬</span>
+          <div class="analysis-label">Word sentiment</div>
+          <div class="analysis-value" id="sentimentValue">Neutral</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ── COPING SUGGESTIONS ──
+         Personalized tips from Gemini API -->
+    <div class="suggestions-section">
+
+      <div class="suggestions-header">
+        <span class="suggestions-icon">💡</span>
+        <div>
+          <div class="suggestions-title">
+            Personalized suggestions for you
+          </div>
+          <div class="suggestions-sub">
+            Based on your voice and emotional state
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestion cards — filled by script.js -->
+      <div class="suggestions-grid" id="suggestionsGrid">
+        <!-- Example card structure:
+        <div class="suggestion-card">
+          <span class="sug-icon">🧘</span>
+          <h3>Try box breathing</h3>
+          <p>Inhale 4 counts, hold 4, exhale 4, hold 4.
+             Repeat 3 times to calm your nervous system.</p>
+        </div>
+        -->
+      </div>
+
+    </div>
+
+    <!-- ── TRANSCRIPT REVIEW ──
+         Shows what the user said -->
+    <div class="transcript-review" id="transcriptReview">
+      <div class="transcript-review-label">What you said</div>
+      <p class="transcript-review-text" id="transcriptReviewText">
+        Your transcript will appear here.
+      </p>
+    </div>
+
+    <!-- ── ACTION BUTTONS ── -->
+    <div class="result-actions">
+
+      <a href="analyze.html" class="btn-primary">
+        🎙️ Analyze again
+      </a>
+
+      <button class="btn-secondary" onclick="shareResult()">
+        Share result
+      </button>
+
+    </div>
+
+    <!-- ── DISCLAIMER ── -->
+    <div class="disclaimer">
+      <span>ℹ️</span>
+      <span>
+        These results are for wellness awareness only — not a
+        clinical diagnosis. If you are struggling, please reach
+        out to a professional or call iCall India:
+        <strong>9152987821</strong>.
+      </span>
+    </div>
+
+  </main>
+
+  <!-- Script -->
+  <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+      const user = JSON.parse(localStorage.getItem("vm_user") || "null");
+      if (user) {
+        const el = document.getElementById("userGreeting");
+        if (el) el.textContent = `Hi, ${user.name} 👋`;
+      }
+    </script>
+
+  </body>
+</html>
+
+</body>
+</html>

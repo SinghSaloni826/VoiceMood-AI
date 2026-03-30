@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoiceMood AI — Analyze</title>
+
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg"/>
+
+  <!-- Same fonts as index.html -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+
+  <!-- analyze page styles -->
+  <link rel="stylesheet" href="analyze.css"/>
+</head>
+<body>
+
+  <!-- Background blobs — same as index.html -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- ════════════════════════════════
+       NAVBAR — same as index.html
+       ════════════════════════════════ -->
+  <nav>
+   <a href="index.html" class="logo">
+    <div class="logo-dot"></div>
+    VoiceMood AI
+  </a>
+  <div style="display:flex; align-items:center; gap:1rem;">
+    <span id="userGreeting"
+          style="font-size:0.85rem; color:var(--light);">
+    </span>
+    <button onclick="logout()"
+            style="background:transparent; color:var(--light);
+                   border:1px solid rgba(116,198,157,0.3);
+                   padding:0.4rem 1rem; border-radius:100px;
+                   cursor:pointer; font-size:0.85rem;
+                   transition:all 0.2s;">
+      Logout
+    </button>
+  </div>
+  
+  </nav>
+
+  <!-- ════════════════════════════════
+       MAIN CONTENT
+       ════════════════════════════════ -->
+  <main class="analyze-main">
+
+    <!-- Page heading -->
+    <div class="page-badge">
+      <span class="badge-dot"></span>
+      Step 1 of 2 — Record your voice
+    </div>
+
+    <h1 class="page-title">
+      Speak your mind.<br/>
+      <span class="grad">We'll handle the rest.</span>
+    </h1>
+
+    <p class="page-sub">
+      Speak naturally for 10–30 seconds. Talk about your day,
+      how you're feeling, or anything on your mind.
+      No right or wrong answer.
+    </p>
+
+    <!-- ── MIC BUTTON AREA ── -->
+    <div class="mic-area">
+
+      <!-- Pulse rings behind mic button — visible when recording -->
+      <div class="pulse-ring ring1" id="ring1"></div>
+      <div class="pulse-ring ring2" id="ring2"></div>
+      <div class="pulse-ring ring3" id="ring3"></div>
+
+      <!-- Main mic button -->
+      <button class="mic-btn" id="micBtn" onclick="toggleRecording()">
+        <span class="mic-icon" id="micIcon">🎙️</span>
+      </button>
+
+    </div>
+
+    <!-- Status text below mic -->
+    <p class="status-text" id="statusText">
+      Tap the mic to start recording
+    </p>
+
+    <!-- Timer — shows how long user has been recording -->
+    <div class="timer" id="timer" style="display:none;">
+      <span id="timerDisplay">0:00</span>
+    </div>
+
+    <!-- ── LIVE WAVE ANIMATION ── 
+         Only visible while recording -->
+    <div class="live-wave" id="liveWave" style="display:none;">
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+      <div class="live-bar"></div>
+    </div>
+
+    <!-- ── TRANSCRIPT BOX ──
+         Shows live text as user speaks -->
+    <div class="transcript-box" id="transcriptBox" style="display:none;">
+
+  <!-- Label row with edit button -->
+  <div class="transcript-header">
+    <div class="transcript-label">What we heard</div>
+    <button class="edit-btn" id="editBtn" onclick="toggleEdit()">
+      ✏️ Edit
+    </button>
+  </div>
+
+  <!-- Editable transcript area -->
+  <div
+    class="transcript-text"
+    id="transcriptText"
+    contenteditable="false"
+    spellcheck="true"
+  >
+    Listening...
+  </div>
+
+  <!-- Edit mode hint — hidden by default -->
+  <div class="edit-hint" id="editHint" style="display:none;">
+    ✅ Click anywhere in the text above to fix mistakes. 
+    Click "Done" when finished.
+  </div>
+
+</div>
+
+    <!-- ── STOP AND ANALYZE BUTTON ──
+         Appears after 5 seconds of recording -->
+    <button class="analyze-btn" id="analyzeBtn"
+            style="display:none;" onclick="stopAndAnalyze()">
+      Stop &amp; Analyze →
+    </button>
+
+    <!-- ── LOADING STATE ──
+         Shown while API calls are running -->
+    <div class="loading-area" id="loadingArea" style="display:none;">
+
+      <div class="loading-spinner"></div>
+
+      <p class="loading-text" id="loadingText">
+        Analyzing your voice...
+      </p>
+
+      <!-- Loading steps — tick off one by one -->
+      <div class="loading-steps">
+
+        <div class="load-step" id="step1">
+          <span class="load-dot"></span>
+          Analyzing voice tone and pitch
+        </div>
+
+        <div class="load-step" id="step2">
+          <span class="load-dot"></span>
+          Reading your words and sentiment
+        </div>
+
+        <div class="load-step" id="step3">
+          <span class="load-dot"></span>
+          Generating personalized suggestions
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── ERROR BOX ──
+         Only shown if something goes wrong -->
+    <div class="error-box" id="errorBox" style="display:none;">
+      <span>⚠️</span>
+      <p id="errorText">Something went wrong. Please try again.</p>
+      <button onclick="resetPage()">Try again</button>
+    </div>
+
+  </main>
+
+  <!-- ── TIP CARDS at the bottom ── -->
+  <section class="tips-section">
+
+    <div class="tip-card">
+      <span class="tip-icon">💬</span>
+      <h3>What to say</h3>
+      <p>Talk about your day, a challenge you faced, or simply how you feel right now.</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">🔇</span>
+      <h3>Find a quiet spot</h3>
+      <p>Background noise can affect accuracy. A quiet room gives the best results.</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">⏱️</span>
+      <h3>10–30 seconds</h3>
+      <p>That's all we need. Longer recordings give slightly more accurate results.</p>
+    </div>
+
+  </section>
+
+  <!-- ── SCRIPT — all recording + API logic ── -->
+   <script src="auth.js"></script>
+
+   <script src="script.js"></script>
+
+   <script>
+      const user = JSON.parse(localStorage.getItem("vm_user") || "null");
+      if (user) {
+        const el = document.getElementById("userGreeting");
+        if (el) el.textContent = `Hi, ${user.name} 👋`;
+      }
+    </script>
+
+</body>
+</html>

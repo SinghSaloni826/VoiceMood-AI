@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoiceMood AI — Know How You Feel</title>
+
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg"/>
+
+  <!-- Google Fonts — 4 fonts used across the site -->
+  <!-- Syne        : section headings, step numbers, stat numbers -->
+  <!-- DM Sans     : body text, buttons, paragraphs -->
+  <!-- Playfair    : logo title + hero heading + CTA heading -->
+  <!-- Plus Jakarta: "Three steps" and "Emotions" headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Link to our external CSS file — must be in same folder -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- BLOB 1, 2, 3 — blurred green circles drifting in background -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- ════════════════════════════════
+       NAVBAR
+       Fixed at top, dark green bar
+       ════════════════════════════════ -->
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-dot"></div>
+      VoiceMood AI
+    </a>
+    <a href="analyze.html" class="nav-cta">Try it free →</a>
+  </nav>
+
+  <!-- ════════════════════════════════
+       HERO SECTION
+       First thing user sees
+       ════════════════════════════════ -->
+  <section class="hero">
+
+    <!-- Small pill badge at the top -->
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      World's first free voice mental health analyzer
+    </div>
+
+    <!-- Main heading — Playfair Display font -->
+    <h1>
+      Your voice knows<br/>
+      <span class="grad">how you feel</span><br/>
+      <span class="grad2">before you do.</span>
+    </h1>
+
+    <!-- Subtitle paragraph -->
+    <p class="hero-sub">
+      Just speak a few sentences. VoiceMood AI analyzes your tone, pace,
+      and words to detect your emotional state — and suggests ways to feel
+      better. Instantly. No forms. No sign up.
+    </p>
+
+    <!-- Two buttons side by side -->
+    <div class="hero-actions">
+      <a href="analyze.html" class="btn-primary">🎙️ Analyze my voice</a>
+      <a href="#how" class="btn-secondary">See how it works ↓</a>
+    </div>
+
+    <!-- Animated voice wave — 13 bars that bounce -->
+    <div class="wave-container">
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════
+       STATS ROW
+       4 cards: 2s, 5+, 100%, 0
+       ════════════════════════════════ -->
+  <div class="stats">
+
+    <div class="stat-card">
+      <span style="font-size:1.6rem; display:block; margin-bottom:0.5rem;">⚡</span>
+      <div class="stat-num">2s</div>
+      <div class="stat-label">Time to get your result</div>
+      <div style="height:3px; border-radius:10px; margin-top:1rem;
+           background:linear-gradient(90deg, #1B4332, #52B788);"></div>
+    </div>
+
+    <div class="stat-card">
+      <span style="font-size:1.6rem; display:block; margin-bottom:0.5rem;">🧠</span>
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Emotions detected</div>
+      <div style="height:3px; border-radius:10px; margin-top:1rem;
+           background:linear-gradient(90deg, #2D6A4F, #74C69D);"></div>
+    </div>
+
+    <div class="stat-card">
+      <span style="font-size:1.6rem; display:block; margin-bottom:0.5rem;">🎁</span>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Free, always</div>
+      <div style="height:3px; border-radius:10px; margin-top:1rem;
+           background:linear-gradient(90deg, #52B788, #1B4332);"></div>
+    </div>
+
+    <div class="stat-card">
+      <span style="font-size:1.6rem; display:block; margin-bottom:0.5rem;">✨</span>
+      <div class="stat-num">0</div>
+      <div class="stat-label">Forms to fill</div>
+      <div style="height:3px; border-radius:10px; margin-top:1rem;
+           background:linear-gradient(90deg, #74C69D, #2D6A4F);"></div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════
+       HOW IT WORKS
+       4 step cards
+       ════════════════════════════════ -->
+  <section class="section" id="how">
+
+    <div class="section-label">How it works</div>
+
+    <!-- Plus Jakarta Sans applied directly here -->
+    <div class="section-title" style="font-family:'Plus Jakarta Sans', sans-serif;">
+      Three steps.<br/>That's all.
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">01</div>
+        <span class="step-icon">🎙️</span>
+        <h3>Speak freely</h3>
+        <p>Talk about your day, how you're feeling, or anything on
+           your mind. Even 10 seconds is enough.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <span class="step-icon">🧠</span>
+        <h3>AI analyzes</h3>
+        <p>We analyze your voice tone, speech pace, pitch energy,
+           and word choice simultaneously.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <span class="step-icon">💡</span>
+        <h3>Get insights</h3>
+        <p>See your emotional state clearly and receive personalized
+           coping suggestions instantly.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <span class="step-icon">📈</span>
+        <h3>Track over time</h3>
+        <p>Check in daily and watch your mood patterns — spot
+           triggers before they affect you.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       EMOTIONS SECTION
+       5 emotion cards
+       ════════════════════════════════ -->
+  <section class="section" style="padding-top: 0;">
+
+    <div class="section-label">What we detect</div>
+
+    <!-- Plus Jakarta Sans applied directly here -->
+    <div class="section-title" style="font-family:'Plus Jakarta Sans', sans-serif;">
+      Emotions VoiceMood<br/>can recognize
+    </div>
+
+    <div class="emotions">
+
+      <div class="emotion-card">
+        <span class="emotion-emoji">😰</span>
+        <div class="emotion-name">Stressed</div>
+        <div class="emotion-desc">High pitch, fast pace, tense words</div>
+        <div class="emotion-bar"
+             style="background:linear-gradient(90deg,#1B4332,#2D6A4F);"></div>
+      </div>
+
+      <div class="emotion-card">
+        <span class="emotion-emoji">😟</span>
+        <div class="emotion-name">Anxious</div>
+        <div class="emotion-desc">Rushed speech, filler words, uncertainty</div>
+        <div class="emotion-bar"
+             style="background:linear-gradient(90deg,#2D6A4F,#52B788);"></div>
+      </div>
+
+      <div class="emotion-card">
+        <span class="emotion-emoji">😔</span>
+        <div class="emotion-name">Sad</div>
+        <div class="emotion-desc">Low energy, slow pace, flat tone</div>
+        <div class="emotion-bar"
+             style="background:linear-gradient(90deg,#52B788,#74C69D);"></div>
+      </div>
+
+      <div class="emotion-card">
+        <span class="emotion-emoji">😌</span>
+        <div class="emotion-name">Calm</div>
+        <div class="emotion-desc">Steady rhythm, clear tone, relaxed words</div>
+        <div class="emotion-bar"
+             style="background:linear-gradient(90deg,#74C69D,#52B788);"></div>
+      </div>
+
+      <div class="emotion-card">
+        <span class="emotion-emoji">😄</span>
+        <div class="emotion-name">Happy</div>
+        <div class="emotion-desc">Upbeat pace, rising pitch, positive words</div>
+        <div class="emotion-bar"
+             style="background:linear-gradient(90deg,#52B788,#1B4332);"></div>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer box -->
+    <div class="disclaimer">
+      <span class="disclaimer-icon">ℹ️</span>
+      <span>
+        VoiceMood AI is a wellness tool, not a clinical diagnosis.
+        Results are for self-awareness only. If you're struggling,
+        please reach out to a mental health professional or call
+        iCall India: <strong>9152987821</strong>.
+      </span>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════
+       CTA SECTION
+       Dark green bottom panel
+       ════════════════════════════════ -->
+  <section class="cta-section">
+    <h2>Ready to hear<br/>what your voice says?</h2>
+    <p>No sign up. No downloads. Just speak.</p>
+    <a href="analyze.html" class="btn-light">🎙️ Start analyzing now</a>
+  </section>
+
+  <!-- ════════════════════════════════
+       FOOTER
+       ════════════════════════════════ -->
+  <footer>
+    <p>VoiceMood AI · Built for Brewing Codes 4.0 Hackathon · MUIT Noida 2026</p>
+    <p style="margin-top:4px; opacity:0.7;">
+      For wellness purposes only. Not a substitute for professional mental health care.
+    </p>
+  </footer>
+
+</body>
+</html>

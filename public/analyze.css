@@ -1,0 +1,664 @@
+/* ============================================
+   VoiceMood AI — analyze.css
+   Styles for the recording page
+   ============================================ */
+
+/* ── COLOR VARIABLES — same as style.css ── */
+:root {
+  --darkest:  #1B4332;
+  --dark:     #2D6A4F;
+  --mid:      #52B788;
+  --light:    #74C69D;
+  --bg:       #f0faf4;
+  --bg2:      #e0f5e9;
+  --bg3:      #ffffff;
+  --text:     #0d2b1e;
+  --muted:    #4a7a61;
+  --border:   rgba(82, 183, 136, 0.25);
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── DOT PATTERN background ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle,
+    rgba(82,183,136,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── BLOBS ── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.blob1 { width: 500px; height: 500px; background: rgba(116,198,157,0.15); top: -150px; left: -150px; }
+.blob2 { width: 400px; height: 400px; background: rgba(45,106,79,0.10);  bottom: -100px; right: -100px; animation-delay: -5s; }
+.blob3 { width: 280px; height: 280px; background: rgba(82,183,136,0.08); top: 40%; left: 60%; animation-delay: -9s; }
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(35px,25px) scale(1.08); }
+}
+
+/* ════════════════════════════════════════
+   NAVBAR
+   ════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.1rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--darkest);
+  border-bottom: 1px solid rgba(82,183,136,0.2);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.logo-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--light);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Back to home link */
+.nav-back {
+  color: var(--light);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-back:hover { color: #ffffff; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.65); }
+}
+
+/* ════════════════════════════════════════
+   MAIN CONTENT AREA
+   ════════════════════════════════════════ */
+.analyze-main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8rem 1.5rem 4rem;
+}
+
+/* Small badge at top */
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(27,67,50,0.08);
+  border: 1px solid rgba(45,106,79,0.25);
+  border-radius: 100px;
+  padding: 0.38rem 1.1rem;
+  font-size: 0.78rem;
+  color: var(--dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 1.8rem;
+}
+
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--mid);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* Page heading — Playfair Display */
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--darkest);
+  margin-bottom: 1.2rem;
+}
+
+/* Gradient span inside heading */
+.grad {
+  background: linear-gradient(135deg, var(--dark), var(--mid));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtitle */
+.page-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 3rem;
+  font-weight: 300;
+}
+
+/* ════════════════════════════════════════
+   MIC BUTTON AREA
+   ════════════════════════════════════════ */
+.mic-area {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Pulse rings — 3 expanding circles behind mic */
+.pulse-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--mid);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* When recording class is added — rings animate */
+.pulse-ring.active {
+  animation: expandRing 2s ease-out infinite;
+}
+.ring1 { width: 100px; height: 100px; animation-delay: 0s; }
+.ring2 { width: 130px; height: 130px; animation-delay: 0.5s; }
+.ring3 { width: 160px; height: 160px; animation-delay: 1s; }
+
+@keyframes expandRing {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* The main mic button */
+.mic-btn {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--darkest);
+  border: 3px solid var(--mid);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 30px rgba(27,67,50,0.25);
+}
+
+.mic-btn:hover {
+  background: var(--dark);
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(27,67,50,0.35);
+}
+
+/* When recording — mic turns red-ish */
+.mic-btn.recording {
+  background: #b91c1c;
+  border-color: #ef4444;
+  animation: micPulse 1s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(185,28,28,0.3); }
+  50%       { box-shadow: 0 8px 50px rgba(185,28,28,0.6); }
+}
+
+.mic-icon { font-size: 2.2rem; }
+
+/* ════════════════════════════════════════
+   STATUS TEXT + TIMER
+   ════════════════════════════════════════ */
+.status-text {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  transition: all 0.3s;
+}
+
+.status-text.recording {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.timer {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--darkest);
+  margin-bottom: 1.5rem;
+}
+
+/* ════════════════════════════════════════
+   LIVE WAVE ANIMATION
+   Visible only while recording
+   ════════════════════════════════════════ */
+.live-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 2rem;
+}
+
+.live-bar {
+  width: 4px;
+  border-radius: 10px;
+  background: linear-gradient(to top, var(--darkest), var(--light));
+  animation: liveWave 0.8s ease-in-out infinite;
+}
+
+/* Random heights for natural wave feel */
+.live-bar:nth-child(1)  { height: 16px; animation-delay: 0.0s; }
+.live-bar:nth-child(2)  { height: 28px; animation-delay: 0.08s; }
+.live-bar:nth-child(3)  { height: 45px; animation-delay: 0.16s; }
+.live-bar:nth-child(4)  { height: 35px; animation-delay: 0.24s; }
+.live-bar:nth-child(5)  { height: 55px; animation-delay: 0.32s; }
+.live-bar:nth-child(6)  { height: 42px; animation-delay: 0.40s; }
+.live-bar:nth-child(7)  { height: 60px; animation-delay: 0.48s; }
+.live-bar:nth-child(8)  { height: 42px; animation-delay: 0.40s; }
+.live-bar:nth-child(9)  { height: 55px; animation-delay: 0.32s; }
+.live-bar:nth-child(10) { height: 35px; animation-delay: 0.24s; }
+.live-bar:nth-child(11) { height: 45px; animation-delay: 0.16s; }
+.live-bar:nth-child(12) { height: 28px; animation-delay: 0.08s; }
+.live-bar:nth-child(13) { height: 16px; animation-delay: 0.0s; }
+
+@keyframes liveWave {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.4; }
+  50%       { transform: scaleY(1);   opacity: 1; }
+}
+
+/* ════════════════════════════════════════
+   TRANSCRIPT BOX
+   Shows live text as user speaks
+   ════════════════════════════════════════ */
+.transcript-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  max-width: 560px;
+  width: 100%;
+  margin-bottom: 2rem;
+  text-align: left;
+  box-shadow: 0 2px 12px rgba(27,67,50,0.05);
+}
+
+.transcript-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mid);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.transcript-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* ════════════════════════════════════════
+   STOP AND ANALYZE BUTTON
+   ════════════════════════════════════════ */
+.analyze-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--darkest);
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 1rem 2.5rem;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 30px rgba(27,67,50,0.2);
+}
+.analyze-btn:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(27,67,50,0.3);
+}
+
+/* ════════════════════════════════════════
+   LOADING STATE
+   Shown while API is processing
+   ════════════════════════════════════════ */
+.loading-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 2rem;
+}
+
+/* Spinning circle */
+.loading-spinner {
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--border);
+  border-top-color: var(--darkest);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Three loading steps that tick off one by one */
+.loading-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.load-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  transition: color 0.4s;
+}
+
+/* Small circle dot before each step */
+.load-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.4s;
+}
+
+/* When step is done — dot turns green, text darkens */
+.load-step.done {
+  color: var(--darkest);
+}
+.load-step.done .load-dot {
+  background: var(--mid);
+}
+
+/* ════════════════════════════════════════
+   ERROR BOX
+   Only shown if API call fails
+   ════════════════════════════════════════ */
+.error-box {
+  background: rgba(185,28,28,0.05);
+  border: 1px solid rgba(185,28,28,0.2);
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  color: #7f1d1d;
+}
+
+.error-box button {
+  background: var(--darkest);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 100px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: background 0.2s;
+}
+.error-box button:hover { background: var(--dark); }
+
+/* ════════════════════════════════════════
+   TIPS SECTION — 3 cards at the bottom
+   ════════════════════════════════════════ */
+.tips-section {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+.tip-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(27,67,50,0.05);
+  transition: all 0.3s;
+}
+.tip-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mid);
+  box-shadow: 0 10px 28px rgba(27,67,50,0.1);
+}
+
+.tip-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.tip-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--darkest);
+  margin-bottom: 0.4rem;
+}
+
+.tip-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════ */
+@media (max-width: 600px) {
+  nav            { padding: 1rem 1.2rem; }
+  .analyze-main  { padding: 7rem 1rem 3rem; }
+  .tips-section  { padding: 0 1rem 3.5rem; }
+}
+
+/* ════════════════════════════════════════
+   TRANSCRIPT EDIT FEATURE
+   ════════════════════════════════════════ */
+
+/* Header row — label on left, button on right */
+.transcript-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+/* Edit / Done toggle button */
+.edit-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.78rem;
+  color: var(--dark);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.edit-btn:hover {
+  border-color: var(--mid);
+  background: rgba(82,183,136,0.08);
+}
+
+/* Active edit mode button style */
+.edit-btn.active {
+  background: var(--darkest);
+  color: #ffffff;
+  border-color: var(--darkest);
+}
+
+/* Transcript text — editable when in edit mode */
+.transcript-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+  font-style: italic;
+  outline: none;
+  border-radius: 8px;
+  padding: 4px;
+  transition: all 0.2s;
+  min-height: 40px;
+}
+
+/* When edit mode is ON — show border and background */
+.transcript-text[contenteditable="true"] {
+  background: var(--bg);
+  border: 1.5px solid var(--mid);
+  padding: 0.6rem 0.8rem;
+  font-style: normal;
+  cursor: text;
+}
+
+/* Hint text below transcript in edit mode */
+.edit-hint {
+  font-size: 0.78rem;
+  color: var(--mid);
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(82,183,136,0.06);
+  border-radius: 6px;
+}
+
+/* ════════════════════════════════════════
+   TRANSCRIPT EDIT FEATURE
+   ════════════════════════════════════════ */
+
+/* Header row — label on left, button on right */
+.transcript-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+/* Edit / Done toggle button */
+.edit-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.78rem;
+  color: var(--dark);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.edit-btn:hover {
+  border-color: var(--mid);
+  background: rgba(82,183,136,0.08);
+}
+
+/* Active edit mode button style */
+.edit-btn.active {
+  background: var(--darkest);
+  color: #ffffff;
+  border-color: var(--darkest);
+}
+
+/* Transcript text — editable when in edit mode */
+.transcript-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+  font-style: italic;
+  outline: none;
+  border-radius: 8px;
+  padding: 4px;
+  transition: all 0.2s;
+  min-height: 40px;
+}
+
+/* When edit mode is ON — show border and background */
+.transcript-text[contenteditable="true"] {
+  background: var(--bg);
+  border: 1.5px solid var(--mid);
+  padding: 0.6rem 0.8rem;
+  font-style: normal;
+  cursor: text;
+}
+
+/* Hint text below transcript in edit mode */
+.edit-hint {
+  font-size: 0.78rem;
+  color: var(--mid);
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(82,183,136,0.06);
+  border-radius: 6px;
+}
